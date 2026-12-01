@@ -1,0 +1,27 @@
+name : 'SmartHouse'
+version : "5.7.0"
+name : cuisine
+services: #Containers
+  broker : 
+    image : eclipse-mosquitto:2
+    container_name: broker
+
+  capteur :
+    image: python:3.12-slim
+    container_name: capteur-temperature
+
+  capteur :
+    image: python:3.12-slim
+    container_name: capteur-mouvement
+  
+  capteur :
+    image: python:3.12-slim
+    container_name: capteur-eclairage
+  
+  capteur :
+    image: python:3.12-slim
+    container_name: capteur-porte
+
+  nodered:
+    image: nodered/node-red
+    container_name: nodered
