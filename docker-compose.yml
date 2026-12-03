@@ -1,0 +1,53 @@
+name: "smmarthome"
+services: #Containers
+  broker:
+    image: eclipse-mosquitto:2
+    container_name: broker
+    command: mosquitto -c /mosquitto-no-auth.conf
+
+  capteur-temperature:
+    image: python:3.12-slim
+    container_name: capteur-temperature
+    volumes:
+      - ./capteur-temperature.py:/app/capteur-temperature.py
+    command: sh -c "pip install -q paho-mqtt && python -u /app/capteur-temperature.py"
+
+  capteur-mouvement:
+    image: python:3.12-slim
+    container_name: capteur-mouvement
+    volumes:
+      - ./capteur-mouvement.py:/app/capteur-mouvement.py
+    command: sh -c "pip install -q paho-mqtt && python -u /app/capteur-mouvement.py"
+
+  capteur-eclairage:
+    image: python:3.12-slim
+    container_name: capteur-eclairage
+    volumes:
+      - ./capteur-eclairage.py:/app/capteur-eclairage.py
+    command: sh -c "pip install -q paho-mqtt && python -u /app/capteur-eclairage.py"
+
+  capteur-porte:
+    image: python:3.12-slim
+    container_name: capteur-porte
+    volumes:
+      - ./capteur-porte.py:/app/capteur-porte.py
+    command: sh -c "pip install -q paho-mqtt && python -u /app/capteur-porte.py"
+
+  nodered:
+    image: nodered/node-red
+    container_name: nodered
+    ports: 
+      - 127.0.0.1:1880:1880
+    volumes: 
+      - nodered_data:/data
+    
+  ventilateur:
+    image: python:3.12-slim
+    volumes:
+      - ./capteur-ventilateur.py:/app/capteur-ventilateur.py
+    command: sh -c "pip install -q paho-mqtt && python -u /app/capteur-ventilateur.py"
+    depends_on:
+      - broker
+
+volumes:
+  nodered_data:

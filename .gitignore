@@ -1,0 +1,23 @@
+# Sauvegardes
+backups/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Configuration privée MQTT
+config/passwd
+config/passwordfile
+config/*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Archives
+*.tgz
+*.zip
